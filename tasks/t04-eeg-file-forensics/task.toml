@@ -1,0 +1,34 @@
+schema_version = "1.3"
+source = "https://github.com/mbote-droid/neurotermbench"
+artifacts = ["/app/analyze_recording.py"]
+
+[task]
+name = "neurotermbench/t04-eeg-file-forensics"
+authors = [{ name = "Samuel Ngigi Mbote", email = "mbotesamuel9@gmail.com" }]
+description = "Recover the true sampling rate, scale, memory layout, electrode polarity and stimulus delay of a raw EEG recording whose header is partly wrong, then measure the P300 at Pz; graded on hidden recordings."
+keywords = ["eeg", "file-forensics", "erp", "calibration", "signal-processing"]
+
+[metadata]
+task_version = "1.0.0"
+domain = "computational neuroscience"
+skills = ["binary file parsing", "spectral analysis", "event-related potentials"]
+numerical_methods = ["mains-hum rate recovery", "calibration-wave regression", "photodiode edge timing", "epoch averaging"]
+difficulty = "hard"
+difficulty_explanation = "Nothing in the header can be trusted. The rate, scale, layout, polarity and stimulus delay all have to be recovered from the data before the ERP can be measured."
+expected_expert_minutes = 90
+reward = "binary: 1 only if every check passes on the pooled hidden cases"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[environment]
+cpus = 1
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/app"

@@ -1,0 +1,34 @@
+schema_version = "1.3"
+source = "https://github.com/mbote-droid/neurotermbench"
+artifacts = ["/app/find_synchrony.py"]
+
+[task]
+name = "neurotermbench/t05-spike-synchrony-at-scale"
+authors = [{ name = "Samuel Ngigi Mbote", email = "mbotesamuel9@gmail.com" }]
+description = "Find the pairs of neurons that fire together on a millisecond scale among 24 neurons and a million spikes, without being fooled by shared slow rate changes, within a time and memory limit; graded on hidden recordings."
+keywords = ["spike-trains", "synchrony", "cross-correlogram", "false-discovery-rate", "scalability"]
+
+[metadata]
+task_version = "1.0.0"
+domain = "computational neuroscience"
+skills = ["spike train analysis", "multiple testing", "efficient algorithms"]
+numerical_methods = ["cross-correlogram counting with searchsorted", "flank-corrected exact test", "Benjamini-Hochberg"]
+difficulty = "hard"
+difficulty_explanation = "Raw coincidence counts are inflated by shared slow rate changes, 276 pairs need multiple-testing control, and building all pairwise spike differences needs about 16 GB, so the counting has to be done without forming pairs."
+expected_expert_minutes = 90
+reward = "binary: 1 only if every check passes on the pooled hidden cases"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[environment]
+cpus = 1
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/app"

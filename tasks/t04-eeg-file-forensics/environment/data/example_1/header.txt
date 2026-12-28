@@ -1,0 +1,8 @@
+# typed by hand at the amplifier
+sampling_rate_hz: 256
+n_channels: 7
+channels: Fz,Cz,Pz,Oz,C3,C4,STIM
+resolution_uV_per_count: 0.4
+sample_format: int16 little-endian
+reference: linked mastoids
+mains_hz: 50

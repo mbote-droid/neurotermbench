@@ -1,0 +1,34 @@
+schema_version = "1.3"
+source = "https://github.com/mbote-droid/neurotermbench"
+artifacts = ["/app/fit_timeconstants.py"]
+
+[task]
+name = "neurotermbench/t01-two-timescale-intervals"
+authors = [{ name = "Samuel Ngigi Mbote", email = "mbotesamuel9@gmail.com" }]
+description = "Fit two decay times to noisy voltage traces and give honest 95% intervals, saying 'undetermined' when the data cannot fix a value; graded on hidden traces."
+keywords = ["identifiability", "profile-likelihood", "interval-estimation", "electrophysiology"]
+
+[metadata]
+task_version = "1.0.0"
+domain = "computational neuroscience"
+skills = ["scipy optimisation", "interval estimation"]
+numerical_methods = ["variable projection", "profile likelihood", "interval coverage"]
+difficulty = "hard"
+difficulty_explanation = "Some traces cannot separate the two time constants, and the usual curve-fit error bars are too narrow on the rest."
+expected_expert_minutes = 60
+reward = "binary: 1 only if every check passes on the pooled hidden cases"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[environment]
+cpus = 1
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/app"

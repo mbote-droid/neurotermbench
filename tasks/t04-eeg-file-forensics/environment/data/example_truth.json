@@ -1,0 +1,27 @@
+{
+ "example_1": {
+  "fs_hz": 512.0,
+  "uv_per_count": 0.1,
+  "layout": "interleaved",
+  "flipped": [
+   "Cz",
+   "Pz"
+  ],
+  "delay_ms": 37.84087113578872,
+  "p300_latency_ms": 366.761445882397,
+  "p300_amp_uv": 12.242961048491722
+ },
+ "example_2": {
+  "fs_hz": 256.0,
+  "uv_per_count": 0.25,
+  "layout": "channel_major",
+  "flipped": [
+   "C4",
+   "Oz",
+   "Pz"
+  ],
+  "delay_ms": 65.02298648823228,
+  "p300_latency_ms": 443.5565637341121,
+  "p300_amp_uv": 10.658794164412098
+ }
+}

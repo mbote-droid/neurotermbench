@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+/results/
+# hidden evaluation seeds must never be committed
+private_seeds.txt
+.envrc
+*.zip

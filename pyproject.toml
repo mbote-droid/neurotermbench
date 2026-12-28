@@ -1,0 +1,27 @@
+[project]
+name = "neurotermbench"
+version = "0.1.0"
+description = "Terminal tasks in computational neuroscience with validated graders, for evaluating AI agents."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Samuel Ngigi Mbote", email = "mbotesamuel9@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.1", "scipy>=1.14"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: grades a reference solution end to end (about a minute per task)"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+# one-line statements and path tricks are used on purpose in the task generators and validators
+ignore = ["E501", "E402", "E701", "E702", "E731", "E741", "E401"]

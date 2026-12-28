@@ -1,0 +1,34 @@
+schema_version = "1.3"
+source = "https://github.com/mbote-droid/neurotermbench"
+artifacts = ["/app/estimate_effect.py"]
+
+[task]
+name = "neurotermbench/t03-pseudoreplication"
+authors = [{ name = "Samuel Ngigi Mbote", email = "mbotesamuel9@gmail.com" }]
+description = "Estimate a condition effect from neurons nested in animals, with 95% intervals that respect the hierarchy and the design; graded on hidden experiments."
+keywords = ["pseudoreplication", "hierarchical-data", "confidence-intervals", "statistics"]
+
+[metadata]
+task_version = "1.0.0"
+domain = "computational neuroscience"
+skills = ["numpy", "scipy", "t intervals", "bootstrap"]
+numerical_methods = ["animal-level aggregation", "paired design", "small-sample intervals"]
+difficulty = "hard"
+difficulty_explanation = "Treating neurons as independent gives intervals that are far too narrow, and the popular fixes are too narrow, biased or too wide."
+expected_expert_minutes = 60
+reward = "binary: 1 only if every check passes on the pooled hidden cases"
+
+[agent]
+timeout_sec = 3600.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+network_mode = "no-network"
+
+[environment]
+cpus = 1
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/app"

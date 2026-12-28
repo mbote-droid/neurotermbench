@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use NeuroTermBench, please cite it as below."
+title: "NeuroTermBench: validated terminal tasks in computational neuroscience for AI agents"
+type: software
+license: MIT
+authors:
+  - family-names: Mbote
+    given-names: Samuel Ngigi
+    email: mbotesamuel9@gmail.com
+version: 0.1.0
+repository-code: "https://github.com/mbote-droid/neurotermbench"
+keywords:
+  - benchmark
+  - computational neuroscience
+  - AI agents
+  - grader validation
