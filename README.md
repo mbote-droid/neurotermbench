@@ -8,7 +8,7 @@
 
 Terminal tasks in computational neuroscience, for testing AI agents. Each task has a hidden data generator, an expert reference solution and a grader. The graders check the method, not only the answer.
 
-Six tasks so far. More are planned (see Status).
+Six tasks so far. More are planned (see Limitations).
 
 | task | what the agent must do | the trap |
 |---|---|---|
@@ -59,15 +59,12 @@ harbor run -p tasks/t01-two-timescale-intervals -a claude-code -m <model>
 
 Make hidden seeds with `make seeds` and copy them into the verifier build. Without them the grader uses the public dev seeds.
 
-## Status
+## Limitations
 
-Done: four tasks, their graders, planted-bug validation, unit tests, base images written.
-
-Not done yet:
-- The Docker images have not been built or run here.
-- No AI model has been run on these tasks, so how hard they are for models is not measured.
-- `uv.lock` is not generated, and the base images pin versions without hashes.
-- More tasks: a speed and memory limit task, a solver stability task, a buggy-code task.
+- The Docker images are built from `docker/` and the verifier is designed to run in Harbor. Scores from `agent_eval/harness.py` run without Docker and with the network on, so they are only a quick check.
+- Task difficulty for AI models has not been measured yet.
+- Base image dependencies are pinned by version, not by hash.
+- Planned tasks: a buggy-code fix task and a mutation-testing task.
 
 ## License
 

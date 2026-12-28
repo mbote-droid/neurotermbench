@@ -11,3 +11,6 @@ build/
 private_seeds.txt
 .envrc
 *.zip
+
+# local notes, not part of the published project
+docs/RELEASE_CHECKLIST.md
